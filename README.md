@@ -1,6 +1,9 @@
-# Quizzada de terminal v1
+# Quizzada de terminal v2
 
-Quiz de bandeiras desenvolvido em Dart como projeto final da primeira parte da capacitação. O jogo funciona no terminal e possui cinco perguntas com quatro alternativas cada.
+Quiz de bandeiras desenvolvido em Dart. O jogo funciona no terminal e possui cinco perguntas com quatro alternativas cada.
+
+Na v2, as perguntas e o ranking são fornecidos por um servidor falso assíncrono. O serviço demora para responder, pode falhar e transmite os jogadores que entram na sala.
+
 
 ## Como executar
 
@@ -41,6 +44,9 @@ Ao errar, o jogo informa a alternativa correta. No final, o placar mostra o nome
 - `lib/partida.dart`: perguntas da partida, validação, correção e placar.
 - `lib/dificuldade.dart`: dificuldades e suas pontuações.
 - `lib/resposta_invalida_exception.dart`: exceção própria para respostas inválidas.
+- `lib/data/quiz_service.dart`: contrato abstrato do serviço de quiz.
+- `lib/data/fake_quiz_service.dart`: servidor falso com atrasos, falhas e jogadores entrando.
+- `lib/data/servidor_indisponivel_exception.dart`: exceção de indisponibilidade do servidor.
 
 ## Verificação do código
 
@@ -56,12 +62,28 @@ Formatação:
 dart format .
 ```
 
+## Funcionamento da v2
+
+- As perguntas e o ranking são carregados pelo `FakeQuizService`.
+- As duas buscas são feitas juntas usando `Future.wait`.
+- O servidor falso demora para responder e falha na primeira tentativa.
+- O programa tenta carregar os dados novamente até três vezes.
+- Os jogadores entram na sala por meio de um `Stream`.
+- O ranking final é ordenado do maior para o menor.
+
+Para testar a desistência após três tentativas, altere temporariamente a criação do serviço em `bin/quizzada_terminal.dart`:
+
+```dart
+final QuizService servico = FakeQuizService(
+  falhasAntesDeResponder: 5,
+);
+
 ## Bônus
 
 Nenhum bônus foi implementado nesta versão.
 
 ## Apresentação
 
-Assista aos vídeos com a explicação do código e uma demonstração do jogo:
+Assista ao vídeo com a explicação do código e as demonstrações da v2:
 
-https://drive.google.com/drive/folders/1TJELPUIMcSiIc5oxW1SjEdw4gMk5Q35D?usp=sharing
+https://drive.google.com/drive/folders/1a6jR9x1WbsqYrUOLBGT9HDRXmVFoJ1vl?usp=sharing
